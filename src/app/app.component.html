@@ -4,19 +4,76 @@
        src="https://angular-academy.s3.amazonaws.com/main-logo/main-page-logo-small-hat.png">
 
 </div>
+<div class="demo">
+  <!-- <h1 i18n="Welcome message|Geet the user a greating at the beginning off the course">Welcome to the Angular Course Management Application!</h1> -->
+  <button (click)="onEditCourses()" i18n>Edit Courses</button>
+
+  <div i18n>{ courseTotal, plural, = 0 {No courses available.},
+    =1 {One course is available.}
+  other {A total of {{courseTotal}} courses are available.} }</div>
+</div>
+
+
+
+<counter-signals  />
+
+
+<button (click)="increment()">click counter</button>
+<h1>Counter value: {{counter()}}</h1>
+
+<div> Course Title: {{course().title}}</div>
+<div>Courses: {{cursos().join(",")}}</div>
+
+
+
+<div style="border:5px solid red; min-height: 900px; margin: 10px;"></div>
+<button (click)="onPrefetch()"> Trigger Prefetch</button>
+<button  (click)="onDisplay()">Trigger Display</button>
+<H1 #title>Trigger viewport</H1>
+
 
 <div>
 
+<!-- on timer(15s) -->
+ <!-- (on viewport(title); prefetch on idle)  -->
+  <!-- on interaction(ref); prefetch on interaction(ref) -->
+   <!-- on interaction(display); prefetch on hover() -->
+@defer(when display; prefetch when prefetch) {
+
+@if(courses.length > 0) 
+{
   <div class="courses">
-
-    <course-card *ngFor="let course of courses"
-                 [course]="course">
-
-      <course-image [src]="course.iconUrl"></course-image>
-
-    </course-card>
-
+   
+   @for (course of courses; track course.id) 
+   {
+    <h1>{{course.description}}</h1>
+      <course-card 
+        (courseChanged)="save($event)"
+        [type] ="'begginer'"
+        [course]="course"
+        >
+        <course-image [src]="course.iconUrl"></course-image>
+      </course-card>
+   }  
   </div>
+}
+@else {
+  <div class="no-courses" i18n>No courses to display</div>
+}
+
+}
+@placeholder {
+  <h2>this is the placeholder content</h2>
+}
+@loading(minimum 3s; after 1s) {
+   
+  <H2>this is a loading indicator....</H2>
+}
+@error {
+
+  <h2> An error occurred.</h2>
+}
+
 
 
 </div>
